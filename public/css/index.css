@@ -5,7 +5,7 @@
 }
 
 body {
-  background-color: red;
+  display: flex;
 }
 
 .maindiv {
@@ -55,4 +55,53 @@ body {
   color: black;
   font-size: 40px;
   font-weight: 800;
+}
+
+.green{
+  color: green;
+}
+
+.red{
+  color: red;
+}
+
+.errModal{
+  z-index: 99;
+  background-color: red;
+  padding: 20px 60px;
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  border-radius: 12px;
+  display: flex;
+}
+
+.errorTitle{
+
+}
+
+.errorDesc{
+
+}
+
+.errorDiv{
+  display: flex;
+  flex-direction: column;
+}
+
+.errorBtn{
+  align-items: flex-end;
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background-color: rgba(255, 0, 0, 0);
+  border: solid 1px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.hidden {
+  visibility: hidden;
 }

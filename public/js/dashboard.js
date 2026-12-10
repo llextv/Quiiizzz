@@ -16,13 +16,15 @@ const startingQuiz = () => {
 
     let value = codeInput.value;
 
+    buildQuiz(value);
+    window.location.href = "index.html"
   }catch(error){
     console.error(error);
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  let btnStart = document.getElementById("btnQuizzTxt");
+  let btnStart = document.getElementById("btnStart");
   if(!btnStart) return console.error("Unable to config btnStart");
 
   btnStart.addEventListener("click", () => {

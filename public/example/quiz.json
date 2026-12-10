@@ -1,6 +1,7 @@
 {
   "quizName": "d",
   "questions": [
-    {"question": "", "response": ["Reponse A", "Reponse B", "Reponse C", "Reponse D"]}
+    {"question": "Rep A", "response": ["Reponse A", "Reponse B", "Reponse C", "Reponse D"], "goodResponse": 0},
+    {"question": "Rep B", "response": ["Reponse A", "Reponse B", "Reponse C", "Reponse D"], "goodResponse": 1}
   ]
 }
