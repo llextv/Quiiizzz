@@ -8,6 +8,13 @@ let resBElement;
 let resCElement;
 let resDElement;
 
+let resATextElement;
+let resBTextElement;
+let resCTextElement;
+let resDTextElement;
+
+let score = 0;
+
 const loadQuiz = () => {
   try{
     console.log("loadquiz");
@@ -28,25 +35,31 @@ const loadQuiz = () => {
     indexQuestion = 0;
     let question = questions[indexQuestion];
     questionElement.innerText = question.question;
-    resAElement.innerText = question.response[0];
-    resBElement.innerText = question.response[1];
-    resCElement.innerText = question.response[2];
-    resDElement.innerText = question.response[3];
+    resATextElement.innerText = question.response[0];
+    resBTextElement.innerText = question.response[1];
+    resCTextElement.innerText = question.response[2];
+    resDTextElement.innerText = question.response[3];
 
   }catch(error){
     return throwError(error);
   }
 }
 
+const lastQuestion = () => {
+  alert("Thanks to have play to the quizz you haved finish this is your score: " + score + "/" + questions.length);
+  window.location.href = "dashboard.html"
+}
+
 const loadNextQuestion = () => {
+  indexQuestion++;
   let question = questions[indexQuestion];
-  if(!question) return throwError("Last question");
+  if(!question) return lastQuestion();
 
   questionElement.innerText = question.question;
-  resAElement.innerText = question.response[0];
-  resBElement.innerText = question.response[1];
-  resCElement.innerText = question.response[2];
-  resDElement.innerText = question.response[3];
+  resATextElement.innerText = question.response[0];
+  resBTextElement.innerText = question.response[1];
+  resCTextElement.innerText = question.response[2];
+  resDTextElement.innerText = question.response[3];
 }
 
 const selectRes = (indexRes) => {
@@ -66,6 +79,7 @@ const selectRes = (indexRes) => {
 
 const throwError = (error) => {
   try{
+    console.error(error);
     let errDesc = document.getElementById("errDesc");
 
     if(!errDesc || !errorMod) return console.error("ErrDesc & ErrorMod not found");
@@ -82,19 +96,28 @@ const toggleErrModal = () => {
   errorMod.classList.toggle("hidden");
 }
 
-const sucessRes = () => {
+const sucessRes = async () => {
   try{
+    score++;
     questionElement.classList.toggle("green");
-    loadNextQuestion();
+    await setTimeout(() => {
+      questionElement.classList.toggle("green");
+      loadNextQuestion();
+    }, 1000);
+    
   }catch(error){
     throwError(error);
   }
 }
 
-const failRes = () => {
+const failRes = async () => {
   try{
     questionElement.classList.toggle("red");
-    loadNextQuestion();
+
+    await setTimeout(() => {
+      questionElement.classList.toggle("red");
+      loadNextQuestion();
+    }, 1000);
   }catch(error){
     throwError(error);
   }
@@ -104,16 +127,22 @@ document.addEventListener("DOMContentLoaded", () => {
   try{
     questionElement = document.getElementById("question");
     resAElement = document.getElementById("resA");
-    resAElement.addEventListener("click", () => selectRes(0));
     resBElement = document.getElementById("resB");
-    resBElement.addEventListener("click", () => selectRes(1));
     resCElement = document.getElementById("resC");
-    resCElement.addEventListener("click", () => selectRes(2));
     resDElement = document.getElementById("resD");
-    resDElement.addEventListener("click", () => selectRes(3));
+
+    resATextElement = document.getElementById("resTxtA");    
+    resBTextElement = document.getElementById("resTxtB");
+    resCTextElement = document.getElementById("resTxtC");
+    resDTextElement = document.getElementById("resTxtD");    
+    
 
     if(!questionElement || !resAElement || !resBElement || !resCElement || !resDElement) throw new Error("Elements not found");
 
+    resAElement.addEventListener("click", () => selectRes(0));
+    resBElement.addEventListener("click", () => selectRes(1));
+    resCElement.addEventListener("click", () => selectRes(2));
+    resDElement.addEventListener("click", () => selectRes(3));
     loadQuiz();
   }catch(error){
     throwError(error);
