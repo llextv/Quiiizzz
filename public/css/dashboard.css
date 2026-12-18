@@ -63,3 +63,20 @@
   border-radius: 12px;
   cursor: pointer;
 }
+
+.btnback{
+  position: absolute;
+  width: 5%;
+  height: 3%;
+  left: 0.5%;
+  top: 0.5%;
+  background-color: #7b5ff4;
+  border: solid 1px white;
+  border-radius: 20px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: white;
+}
