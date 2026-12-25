@@ -42,6 +42,12 @@ body {
   border-radius: 20px;
   background-color: white;
   cursor: pointer;
+  border: solid 1px white;
+}
+
+.response:hover{
+  background-color: #7b5ff4;
+  color: white;
 }
 
 .top, .bottom{
@@ -52,9 +58,9 @@ body {
 }
 
 .restext{
-  color: black;
   font-size: 40px;
   font-weight: 800;
+  color: black;
 }
 
 .green{
@@ -76,12 +82,19 @@ body {
   display: flex;
 }
 
-.errorTitle{
-
-}
-
-.errorDesc{
-
+.btnback {
+  position: absolute;
+  width: 5%;
+  height: 3%;
+  left: 0.5%;
+  top: 0.5%;
+  background-color: #7b5ff4;
+  border: solid 1px white;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 .errorDiv{
@@ -104,4 +117,10 @@ body {
 
 .hidden {
   visibility: hidden;
+}
+
+.numberQuestion{
+  position: absolute;
+  right: 0.5%;
+  bottom: 0.5%;
 }

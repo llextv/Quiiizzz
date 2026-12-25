@@ -2,6 +2,7 @@
   "quizName": "d",
   "questions": [
     {"question": "Rep A", "response": ["Reponse A", "Reponse B", "Reponse C", "Reponse D"], "goodResponse": 0},
-    {"question": "Rep B", "response": ["Reponse A", "Reponse B", "Reponse C", "Reponse D"], "goodResponse": 1}
+    {"question": "Rep B", "response": ["Reponse A", "Reponse B", "Reponse C", "Reponse D"], "goodResponse": 1},
+    {"question": "Rep C", "response": ["Reponse A", "Reponse B", "Reponse C", "Reponse D"], "goodResponse": 2}
   ]
 }

@@ -13,6 +13,7 @@ let resBTextElement;
 let resCTextElement;
 let resDTextElement;
 
+let numberQuestionElement;
 let score = 0;
 
 const loadQuiz = () => {
@@ -39,7 +40,7 @@ const loadQuiz = () => {
     resBTextElement.innerText = question.response[1];
     resCTextElement.innerText = question.response[2];
     resDTextElement.innerText = question.response[3];
-
+    numberQuestionElement.innerText = indexQuestion + 1 + "/" + questions.length;
   }catch(error){
     return throwError(error);
   }
@@ -52,6 +53,7 @@ const lastQuestion = () => {
 
 const loadNextQuestion = () => {
   indexQuestion++;
+  numberQuestionElement.innerText = indexQuestion + 1 + "/" + questions.length;
   let question = questions[indexQuestion];
   if(!question) return lastQuestion();
 
@@ -134,10 +136,11 @@ document.addEventListener("DOMContentLoaded", () => {
     resATextElement = document.getElementById("resTxtA");    
     resBTextElement = document.getElementById("resTxtB");
     resCTextElement = document.getElementById("resTxtC");
-    resDTextElement = document.getElementById("resTxtD");    
+    resDTextElement = document.getElementById("resTxtD");   
+    numberQuestionElement = document.getElementById("numberQuestion"); 
     
 
-    if(!questionElement || !resAElement || !resBElement || !resCElement || !resDElement) throw new Error("Elements not found");
+    if(!numberQuestionElement || !questionElement || !resAElement || !resBElement || !resCElement || !resDElement) throw new Error("Elements not found");
 
     resAElement.addEventListener("click", () => selectRes(0));
     resBElement.addEventListener("click", () => selectRes(1));
